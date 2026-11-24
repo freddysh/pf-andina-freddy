@@ -51,4 +51,14 @@ Las 8 preguntas, sus respuestas y la SQL usada están en `README.md`. Consultas 
 
 ## 5 · Costo
 
-Pendiente de captura del portal de Azure para `rg-pede-freddy-dev-cus-001`.
+Consulta `ActualCost` de Azure Cost Management sobre `rg-pede-freddy-dev-cus-001`, periodo `MonthToDate 2026-11`, ejecutada el 2026-11-23. Total: **USD 7,796173**.
+
+| Categoría | Costo USD |
+|---|---:|
+| Azure Databricks | 7,791969 |
+| Storage | 0,002270 |
+| NAT Gateway | 0,001877 |
+| Key Vault | 0,000057 |
+| Bandwidth | 0,000000 |
+
+Evidencia: `capturas/costo-rg.svg` y respuesta cruda `capturas/costo-rg.json`.

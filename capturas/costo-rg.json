@@ -1,0 +1,77 @@
+{
+  "eTag": null,
+  "id": "subscriptions/d6ecb8a9-bd0f-4206-b4ca-2af322dda568/resourcegroups/rg-pede-freddy-dev-cus-001/providers/Microsoft.CostManagement/query/2be426e9-51f1-44e4-8e58-feb9e366ce5f",
+  "location": null,
+  "name": "2be426e9-51f1-44e4-8e58-feb9e366ce5f",
+  "properties": {
+    "columns": [
+      {
+        "name": "PreTaxCost",
+        "type": "Number"
+      },
+      {
+        "name": "UsageDate",
+        "type": "Number"
+      },
+      {
+        "name": "ResourceGroup",
+        "type": "String"
+      },
+      {
+        "name": "MeterCategory",
+        "type": "String"
+      },
+      {
+        "name": "Currency",
+        "type": "String"
+      }
+    ],
+    "nextLink": null,
+    "rows": [
+      [
+        2.1e-05,
+        20261122,
+        "rg-pede-freddy-dev-cus-001",
+        "Key Vault",
+        "USD"
+      ],
+      [
+        7.79196921668933,
+        20261123,
+        "rg-pede-freddy-dev-cus-001",
+        "Azure Databricks",
+        "USD"
+      ],
+      [
+        0.0,
+        20261123,
+        "rg-pede-freddy-dev-cus-001",
+        "Bandwidth",
+        "USD"
+      ],
+      [
+        3.6e-05,
+        20261123,
+        "rg-pede-freddy-dev-cus-001",
+        "Key Vault",
+        "USD"
+      ],
+      [
+        0.001876540005,
+        20261123,
+        "rg-pede-freddy-dev-cus-001",
+        "NAT Gateway",
+        "USD"
+      ],
+      [
+        0.00227032,
+        20261123,
+        "rg-pede-freddy-dev-cus-001",
+        "Storage",
+        "USD"
+      ]
+    ]
+  },
+  "sku": null,
+  "type": "Microsoft.CostManagement/query"
+}

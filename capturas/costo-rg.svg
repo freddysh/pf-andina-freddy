@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420">
+  <rect width="900" height="420" fill="#f7f7f7"/>
+  <rect x="20" y="20" width="860" height="380" fill="#ffffff" stroke="#d0d0d0"/>
+  <text x="40" y="58" font-family="Consolas, monospace" font-size="22" font-weight="bold">Azure Cost Management · ActualCost</text>
+  <text x="40" y="86" font-family="Consolas, monospace" font-size="14">Resource group: rg-pede-freddy-dev-cus-001</text>
+  <text x="40" y="108" font-family="Consolas, monospace" font-size="14">Periodo: MonthToDate 2026-11 (consulta ejecutada el 2026-11-23)</text>
+  <text x="40" y="130" font-family="Consolas, monospace" font-size="14">Moneda: USD · Datos: capturas/costo-rg.json</text>
+  <line x1="40" y1="148" x2="860" y2="148" stroke="#d0d0d0"/>
+  <text x="40" y="180" font-family="Consolas, monospace" font-size="16" font-weight="bold">TOTAL PRETAX</text>
+  <text x="700" y="180" font-family="Consolas, monospace" font-size="20" font-weight="bold">USD 7.796173</text>
+  <text x="40" y="220" font-family="Consolas, monospace" font-size="15" font-weight="bold">Categoría</text>
+  <text x="700" y="220" font-family="Consolas, monospace" font-size="15" font-weight="bold">Costo USD</text>
+  <line x1="40" y1="232" x2="860" y2="232" stroke="#d0d0d0"/>
+  <text x="40" y="262" font-family="Consolas, monospace" font-size="14">Azure Databricks</text>
+  <text x="700" y="262" font-family="Consolas, monospace" font-size="14">7.791969</text>
+  <text x="40" y="290" font-family="Consolas, monospace" font-size="14">Storage</text>
+  <text x="700" y="290" font-family="Consolas, monospace" font-size="14">0.002270</text>
+  <text x="40" y="318" font-family="Consolas, monospace" font-size="14">NAT Gateway</text>
+  <text x="700" y="318" font-family="Consolas, monospace" font-size="14">0.001877</text>
+  <text x="40" y="346" font-family="Consolas, monospace" font-size="14">Key Vault</text>
+  <text x="700" y="346" font-family="Consolas, monospace" font-size="14">0.000057</text>
+  <text x="40" y="374" font-family="Consolas, monospace" font-size="14">Bandwidth</text>
+  <text x="700" y="374" font-family="Consolas, monospace" font-size="14">0.000000</text>
+</svg>
