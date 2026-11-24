@@ -1,0 +1,16 @@
+{
+  "name": "ls_pede_dbx_freddy",
+  "properties": {
+    "annotations": [
+      "pf-andina",
+      "etapa4",
+      "computo"
+    ],
+    "type": "AzureDatabricks",
+    "typeProperties": {
+      "authentication": "MSI",
+      "domain": "https://adb-7405609439495051.11.azuredatabricks.net",
+      "workspaceResourceId": "/subscriptions/d6ecb8a9-bd0f-4206-b4ca-2af322dda568/resourceGroups/rg-pede-freddy-dev-cus-001/providers/Microsoft.Databricks/workspaces/dbw-pede-freddy-dev-cus-001"
+    }
+  }
+}

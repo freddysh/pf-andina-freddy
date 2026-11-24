@@ -1,0 +1,14 @@
+{
+  "name": "ls_pede_kv_freddy",
+  "properties": {
+    "annotations": [
+      "pf-andina",
+      "etapa4",
+      "seguridad"
+    ],
+    "type": "AzureKeyVault",
+    "typeProperties": {
+      "baseUrl": "https://kv-pede-freddy-dev-001.vault.azure.net/"
+    }
+  }
+}

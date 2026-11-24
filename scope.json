@@ -1,0 +1,9 @@
+{
+  "scope": "kv-pede-freddy",
+  "scope_backend_type": "AZURE_KEYVAULT",
+  "backend_azure_keyvault": {
+    "resource_id": "/subscriptions/111d6ecb8a9-bd0f-4206-b4ca-2af322dda568/resourceGroups/rg-pede-freddy-dev-cus-001/providers/Microsoft.KeyVault/vaults/kv-pede-freddy-dev-001",
+    "dns_name": "https://111kv-pede-freddy-dev-001.vault.azure.net/"
+  }
+}
+
