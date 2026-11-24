@@ -1,6 +1,6 @@
 # Databricks notebook source
 # MAGIC %md
-# MAGIC # Etapa 4 · 3 de 3 · Oro: las 8 preguntas de Andina, respondidas
+# MAGIC # Etapa 4 · 3 de 3 · Oro: las 9 preguntas de Andina (8 del caso + E1), respondidas
 # MAGIC
 # MAGIC **Curso:** P.E. Data Engineer · Azure · **Sesión 08** · Caso Andina Retail (1:1.000)
 # MAGIC
@@ -16,6 +16,7 @@
 # MAGIC | 6 | ¿El dólar nos comió el margen? | `ventas_importados_usd` | 1, 2, 7 |
 # MAGIC | 7 | ¿A quién le escribimos en la próxima campaña? | `segmentos_campania` | 1, 6 |
 # MAGIC | 8 | ¿Qué dato entró, cuándo y quién puede verlo? | `auditoria_cargas` | todas |
+# MAGIC | 9 | **E1** · ¿Qué tiendas físicas concentran la facturación? | `rendimiento_tiendas` | 2, 8 |
 
 # COMMAND ----------
 
@@ -305,7 +306,29 @@ display(spark.table(f"{G}.auditoria_cargas").orderBy("zona", "tabla"))
 # COMMAND ----------
 
 # MAGIC %md
-# MAGIC ## 10 · Verificación del oro: los números que debe dar la muestra del curso
+# MAGIC ## 10 · Extensión E1 · ¿Qué tiendas físicas concentran la facturación?
+# MAGIC Nueva pregunta de negocio construida solo con fuentes existentes: el histórico diario de tiendas de `ventas_diarias`, que ya viene del ERP y del maestro de tiendas. El ranking incluye ticket promedio y participación porcentual sobre el total de tiendas.
+
+# COMMAND ----------
+
+publicar("rendimiento_tiendas", f"""
+SELECT tienda_id, tienda, ciudad_tienda,
+       SUM(operaciones) AS operaciones,
+       SUM(unidades) AS unidades,
+       SUM(importe) AS importe,
+       ROUND(SUM(importe) / SUM(operaciones), 2) AS ticket_promedio,
+       ROUND(100 * SUM(importe) / SUM(SUM(importe)) OVER (), 2) AS participacion_pct
+FROM {G}.ventas_diarias
+WHERE canal = 'tienda'
+GROUP BY tienda_id, tienda, ciudad_tienda
+ORDER BY importe DESC
+""")
+display(spark.sql(f"SELECT * FROM {G}.rendimiento_tiendas ORDER BY importe DESC LIMIT 10"))
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC ## 11 · Verificación del oro: los números que debe dar la muestra del curso
 # MAGIC Controles que cruzan zonas. Si alguno falla, el problema está aguas arriba.
 # MAGIC
 # MAGIC La celda de abajo calcula cada control con una consulta que devuelve un solo número, lo compara con el valor esperado e imprime `OK` o `ERROR`. Si alguno no coincide, el notebook se detiene.
@@ -322,6 +345,7 @@ CONTROLES = [
     ("pedidos pagados del e-commerce", uno(f"SELECT SUM(operaciones) FROM {G}.ventas_diarias WHERE canal <> 'tienda'"), 1425),
     ("importe e-commerce pagado", float(uno(f"SELECT SUM(importe) FROM {G}.ventas_diarias WHERE canal <> 'tienda'")), 5339767.44),
     ("importe tiendas físicas (semana)", float(uno(f"SELECT SUM(importe) FROM {G}.ventas_diarias WHERE canal = 'tienda'")), 1003274.99),
+    ("E1 importe ranking tiendas", float(uno(f"SELECT SUM(importe) FROM {G}.rendimiento_tiendas")), 1003274.99),
     ("pedidos sin pago", uno(f"SELECT COUNT(*) FROM {G}.conciliacion_pagos WHERE situacion LIKE 'sin pago%'"), 75),
     ("pedidos pendientes", uno(f"SELECT COUNT(*) FROM {G}.conciliacion_pagos WHERE estado = 'pendiente'"), 6),
     ("pagos que no coinciden", uno(f"SELECT COUNT(*) FROM {G}.conciliacion_pagos WHERE situacion IN ('pago no coincide', 'factura no coincide')"), 0),

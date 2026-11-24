@@ -1,6 +1,6 @@
 # Andina Retail · Proyecto final (freddy)
 
-Réplica de la plataforma completa de Andina Retail a escala 1:1.000: Azure SQL + ADF + Databricks con Unity Catalog, con las 8 respuestas de negocio consultables en la capa `gold`.
+Réplica de la plataforma completa de Andina Retail a escala 1:1.000: Azure SQL + ADF + Databricks con Unity Catalog, con las 8 respuestas de negocio consultables en la capa `gold` más la extensión E1 (`rendimiento_tiendas`).
 
 ## Cómo se ejecuta
 

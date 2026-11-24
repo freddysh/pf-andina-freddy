@@ -6,5 +6,5 @@
 4. Databricks usa Unity Catalog `pede_dev` y separa bronce, plata y oro con notebooks encadenados en un job.
 5. Clics y logs se ingestan con Auto Loader en un job horario aparte, que queda pausado.
 6. La contraseña de SQL vive solo en Key Vault y ADF la referencia como `AzureKeyVaultSecret`.
-7. Extensión elegida: E1, novena tabla de oro; queda pendiente de implementar y verificar en pantalla.
+7. Extensión E1 implementada: novena tabla de oro `pede_dev.gold.rendimiento_tiendas`; responde "¿Qué tiendas físicas concentran la facturación?" usando `ventas_diarias`.
 8. Los identificadores sensibles de `scope.json` se anonimizaron con prefijo `111` antes de publicar el repo.

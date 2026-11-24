@@ -62,3 +62,26 @@ Consulta `ActualCost` de Azure Cost Management sobre `rg-pede-freddy-dev-cus-001
 | Bandwidth | 0,000000 |
 
 Evidencia: `capturas/costo-rg.svg` y respuesta cruda `capturas/costo-rg.json`.
+
+## 6 · Extensión E1 · Novena tabla de oro
+
+Pregunta nueva: **¿Qué tiendas físicas concentran la facturación?** Tabla: `pede_dev.gold.rendimiento_tiendas`, creada desde `pede_dev.gold.ventas_diarias` (fuentes existentes 2 y 8). Código en `notebooks/e4_03_oro.py`, sección 10.
+
+| Métrica | Obtenido |
+|---|---:|
+| Tiendas auditadas | 38 |
+| Operaciones | 1.293 |
+| Importe total | 1.003.274,99 |
+| Participación total | 100,00% |
+
+Top 5 por importe:
+
+| # | Tienda | Ciudad | Operaciones | Importe | Ticket promedio | Participación |
+|---|---|---|---:|---:|---:|---:|
+| 1 | Andina Jesús María | Lima | 44 | 39.578,24 | 899,51 | 3,94% |
+| 2 | Andina Comas | Lima | 39 | 35.458,72 | 909,20 | 3,53% |
+| 3 | Andina La Molina | Lima | 41 | 35.369,08 | 862,66 | 3,53% |
+| 4 | Andina San Isidro | Lima | 44 | 34.915,93 | 793,54 | 3,48% |
+| 5 | Andina Surco | Lima | 41 | 33.827,95 | 825,07 | 3,37% |
+
+Consulta de verificación ejecutada en Databricks SQL: `SELECT COUNT(*), SUM(operaciones), SUM(importe), ROUND(SUM(participacion_pct),2) FROM pede_dev.gold.rendimiento_tiendas` → `38 / 1.293 / 1.003.274,99 / 100,00`.
